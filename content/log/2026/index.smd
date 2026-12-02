@@ -11,6 +11,48 @@
 
 [Archive](/log/)
 
+## [November 2026]($section.id("2026-12-02"))
+**11** people contributed this month with **132** commits.
+
+
+### Child OS Windows (no longer experimental)
+Huge thanks to **Aurélien Cibrario** for months of work to get separate OS windows integrated!
+
+The api has two levels:
+* `osWindow` shows a separate OS window or returns an error
+* `popWindow` allows toggling between a `floatingWindow` and an `osWindow` (if supported)
+  * good for tool/debug windows
+
+The dvui demo window and debug window are now `popWindow` so you can try them out (with SDL backend).
+
+### Tesselation and Mesh Caching
+Giant thanks to **nat3**, who contributed and is maintaining our new tesselator!  This is what turns our high level drawing commands (rectangles, filled paths, stroked paths) into triangles we send to the backends.
+
+The new tesselator is more robust and gives us better rendering.
+
+In addition we now cache the triangle mesh if we see the same rendering command for two frames, saving from tesselating static drawing.
+
+Icons now use the mesh cache instead of a texture.
+
+### Paste API
+
+The old paste api "call a function and get back the clipboard contents" doesn't work in modern environments like the web and wio. There is often a delay while the user is asked for permission.
+
+We now have `clipboardPasteRequest`, after which the clipboard contents might be delivered as a text event in a later frame (or never if the user denied permission).
+
+Note: Browsers typically deny paste requests for insecure contexts. `localhost` and `https` will work, but not `http` generally.
+
+### More Improvements:
+
+* freetype: more hinting for crisper text at small sizes (**iacore**)
+* web: on-screen-keyboard fixes, especially for iOS
+* textLayout: fixes for different fonts on same line
+* textEntry: don't special case max_size_content
+  * to match default min size, use `.max_size_content = .sizeM(dvui.TextEntryWidget.defaultMWidth, 1)`
+* vulkan: shaders now written in zig spir-v (**nat3**)
+
+Thank you to everyone who asked questions, filed issues, and contributed!
+
 ## [October 2026]($section.id("2026-11-02"))
 **10** people contributed this month with **125** commits.
 
